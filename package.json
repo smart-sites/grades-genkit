@@ -1,0 +1,70 @@
+{
+  "name": "genkitx-grades",
+  "version": "0.1.0",
+  "description": "Grades.com reviews plugin for Firebase Genkit: tools that let an AI agent search Google reviews and other customer reviews, summarize ratings, draft review replies and send review requests.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Grades.com <support@grades.com> (https://www.grades.com)",
+  "homepage": "https://www.grades.com/integrations",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smart-sites/grades-genkit.git"
+  },
+  "bugs": "https://github.com/smart-sites/grades-genkit/issues",
+  "keywords": [
+    "genkit-plugin",
+    "genkit",
+    "genkitx",
+    "firebase-genkit",
+    "genkit-tools",
+    "ai",
+    "agent",
+    "tools",
+    "llm",
+    "grades.com",
+    "grades",
+    "reviews",
+    "google reviews",
+    "review management",
+    "review replies",
+    "review requests",
+    "reputation"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && npm run typecheck && vitest run"
+  },
+  "peerDependencies": {
+    "genkit": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "genkit": "^1.45.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
